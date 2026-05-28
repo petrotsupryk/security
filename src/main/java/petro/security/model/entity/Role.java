@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import petro.security.model.enums.UserSystemRole;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -24,7 +25,7 @@ public class Role {
 
     @Enumerated(value = EnumType.STRING)
     @Column(name = "user_system_role")
-    private String userSystemRole;
+    private UserSystemRole userSystemRole;
 
     @Column(name = "active")
     private Boolean active;
@@ -33,5 +34,5 @@ public class Role {
     private String createdBy;
 
     @ManyToMany(fetch = FetchType.LAZY, mappedBy = "roles", cascade = CascadeType.MERGE)
-    private Set<User> users=new HashSet<>();
+    private Set<User> users = new HashSet<>();
 }

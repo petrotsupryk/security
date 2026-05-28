@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import petro.security.model.enums.RegistrationStatus;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
@@ -39,7 +40,7 @@ public class User {
 
     @Enumerated(value = EnumType.STRING)
     @Column(name = "registration_status")
-    private String registrationStatus;
+    private RegistrationStatus registrationStatus;
 
     @Column(name = "last_login")
     private LocalDateTime lastLogin = LocalDateTime.now();
