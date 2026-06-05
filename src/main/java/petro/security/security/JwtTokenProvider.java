@@ -1,0 +1,59 @@
+package petro.security.security;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+import petro.security.model.constants.AuthenticationConstants;
+import petro.security.model.entity.User;
+
+import javax.crypto.SecretKey;
+import java.time.LocalDateTime;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Component
+public class JwtTokenProvider {
+    private final SecretKey secretKey;
+    private final long expirationTime;
+
+    public JwtTokenProvider(@Value("${jwt.secret}") String jwtSecret,
+                            @Value("${jwt.expiration}") long expirationTime) {
+        this.expirationTime = expirationTime;
+        this.secretKey = getSecretKey(jwtSecret);
+    }
+
+    public String generatedToken(User user) {
+        Map<String, Object> claims = new HashMap<>();
+        claims.put(AuthenticationConstants.USER_ID, user.getId());
+        claims.put(AuthenticationConstants.USERNAME, user.getUsername());
+        claims.put(AuthenticationConstants.EMAIL, user.getEmail());
+        claims.put(AuthenticationConstants.USER_REGISTRATION_STATUS, user.getRegistrationStatus().name());
+        claims.put(AuthenticationConstants.LAST_LOGIN, LocalDateTime.now());
+        List<String> roles = user.getRoles()
+                .stream()
+                .map(role -> role.getName())
+                .toList();
+        claims.put(AuthenticationConstants.ROLES, roles);
+        return createToken(claims, user.getEmail());
+    }
+
+    private SecretKey getSecretKey(String jwtSecret) {
+        byte[] decodes64 = Decoders.BASE64.decode(jwtSecret);
+        return Keys.hmacShaKeyFor(decodes64);
+    }
+
+    private String createToken(Map<String, Object> claims, String subject) {
+        return Jwts.builder()
+                .setClaims(claims)
+                .setSubject(subject)
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + expirationTime))
+                .signWith(secretKey, SignatureAlgorithm.HS512)
+                .compact();
+    }
+}
