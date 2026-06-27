@@ -15,6 +15,6 @@ public class CustomResponse<T> implements Serializable {
     private boolean success;
 
     public static <T extends Serializable> CustomResponse<T> successWithToken(T body) {
-        return new CustomResponse<>("token created succesfully", body, true);
+        return new CustomResponse<>("token created successfully", body, true);
     }
 }

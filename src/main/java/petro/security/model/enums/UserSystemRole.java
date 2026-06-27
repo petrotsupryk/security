@@ -8,6 +8,6 @@ import lombok.Getter;
 public enum UserSystemRole {
     USER("USER"),
     ADMIN("ADMIN"),
-    SUPER_ADMIN("SUMER_ADMIN");
+    SUPER_ADMIN("SUPER_ADMIN");
     private final String role;
 }
