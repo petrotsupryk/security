@@ -10,6 +10,7 @@ import petro.security.model.entity.User;
 import petro.security.model.enums.RegistrationStatus;
 import petro.security.model.request.RegistrationRequest;
 
+import java.util.Collection;
 import java.util.List;
 
 @Mapper(
@@ -25,10 +26,10 @@ public interface UserMapper {
 
     @Mapping(target = "token", source = "token")
     @Mapping(target = "refreshToken", source = "refreshToken")
-    @Mapping(target = "roles", source = "java(convertRolesToRoleDto(user.getRoles()))")
+    @Mapping(target = "roles", expression = "java(convertRolesToRoleDto(user.getRoles()))")
     UserProfileDto convertUserToUserProfileDto(User user, String token, String refreshToken);
 
-    default List<RoleDto> convertRolesToRoleDto(List<Role> roles) {
+    default List<RoleDto> convertRolesToRoleDto(Collection<Role> roles) {
         return roles.stream()
                 .map(role -> new RoleDto(role.getId(), role.getName()))
                 .toList();

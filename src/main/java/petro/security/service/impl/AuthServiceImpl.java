@@ -84,6 +84,7 @@ public class AuthServiceImpl implements AuthService {
         roles.add(role);
         user.setRoles(roles);
 
+        user.setPassword(passwordEncoder.encode(registrationRequest.getPassword()));
         user = userRepository.save(user);
 
         RefreshToken refreshToken = refreshTokenService.generateOrUpdateRefreshToken(user);

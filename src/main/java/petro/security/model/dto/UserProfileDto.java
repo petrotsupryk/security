@@ -22,5 +22,5 @@ public class UserProfileDto implements Serializable {
     private LocalDateTime lastLogin;
     private String token;
     private String refreshToken;
-    private List<Role> roles;
+    private List<RoleDto> roles;
 }

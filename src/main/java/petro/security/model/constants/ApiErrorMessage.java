@@ -14,7 +14,9 @@ public enum ApiErrorMessage {
     USER_WITH_THIS_USERNAME_ALREADY_EXISTS("user with %s username already exists"),
     PASSWORD_DOES_NOT_MATCH("password does not match"),
     INVALID_PASSWORD("invalid password"),
-    ROLE_NOT_FOUND_BY_NAME("role not found by name %s");
+    ROLE_NOT_FOUND_BY_NAME("role not found by name %s"),
+    TOKEN_EXPIRED("token expired"),
+    INVALID_TOKEN_SIGNATURE("invalid token signature");
     private final String message;
 
     public String getMessage(Object... args) {
