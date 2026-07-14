@@ -8,6 +8,7 @@ import petro.security.model.enums.RegistrationStatus;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 
 @Data
@@ -22,5 +23,5 @@ public class UserProfileDto implements Serializable {
     private LocalDateTime lastLogin;
     private String token;
     private String refreshToken;
-    private List<RoleDto> roles;
+    private Collection<RoleDto> roles;
 }
